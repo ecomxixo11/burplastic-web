@@ -1,0 +1,913 @@
+﻿<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Burplastic S.L. | Embalaje Industrial (Plástico Burbuja y Foam) - Lucena, Córdoba</title>
+
+  <meta name="description"
+    content="Fabricante líder en soluciones de embalaje industrial desde Lucena (Córdoba). Especialistas en plástico de burbujas, espuma foam, laminados y embalajes técnicos a medida. Producción nacional.">
+
+  <meta name="theme-color" content="#5D5287">
+
+  <link rel="icon" href="img/logopequeño.png-compressed.webp" type="image/png">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Burplastic">
+
+  <!-- Preconnect to external domains -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+
+  <!-- Critical CSS inline -->
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --text: #2a1f3a;
+      --muted: #5D5287;
+      --brand: #5D5287;
+      --accent: #DF739C;
+      --accent-light: #D1B3CF;
+      --radius: 14px;
+      --maxw: 1200px;
+      font-family: "Poppins", sans-serif
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 28px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      will-change: transform;
+      margin: 12px 28px 0 28px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 24px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none
+    }
+
+    .logo-small {
+      width: 48px;
+      height: 48px
+    }
+
+    .brand .name {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--brand)
+    }
+
+    .brand .tag {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.3
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 8px;
+      transition: background .18s, color .18s
+    }
+
+    .nav a:hover {
+      background: rgba(93, 82, 135, 0.06);
+      color: var(--brand)
+    }
+
+    .cta-header {
+      background: var(--accent);
+      color: #F9FAFB;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background .18s
+    }
+
+    .cta-header:hover {
+      background: var(--brand)
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--brand)
+    }
+
+    .mobile-nav {
+      display: none;
+      background: #F9FAFB;
+      border-top: 1px solid #F9FAFB;
+      padding: 10px 28px 20px 28px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.03);
+      position: absolute;
+      width: 100%;
+      z-index: 999;
+      transform: translateY(-100%);
+      transition: transform 0.3s ease
+    }
+
+    .mobile-nav.open {
+      display: block;
+      transform: translateY(0)
+    }
+
+    .hero {
+      position: relative;
+      height: 90vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      color: #F9FAFB;
+      padding: 80px 0
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(93, 82, 135, 0.78), rgba(93, 82, 135, 0.55));
+      z-index: 1
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 40px 16px
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #F9FAFB;
+      text-shadow: 0 6px 20px rgba(2, 6, 23, 0.45)
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #F9FAFB;
+      margin-bottom: 28px
+    }
+
+    .hero-card {
+      background: white;
+      color: var(--text);
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .hero-card h1 {
+      color: var(--text);
+      text-shadow: none;
+    }
+
+    .hero-card p {
+      color: var(--text);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #F9FAFB;
+      box-shadow: 0 6px 18px rgba(223, 115, 156, 0.18)
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(223, 115, 156, 0.24);
+      background: var(--brand)
+    }
+
+    .btn-secondary {
+      background: #F9FAFB;
+      color: var(--brand);
+      border: 2px solid rgba(93, 82, 135, 0.08)
+    }
+
+    .btn-secondary:hover {
+      background: #F9FAFB;
+      color: var(--brand);
+      transform: translateY(-4px)
+    }
+
+    section {
+      padding: 80px 0
+    }
+
+    section:nth-of-type(odd) {
+      background: #F9FAFB
+    }
+
+    @media (max-width:950px) {
+
+      .nav,
+      .cta-header {
+        display: none
+      }
+
+      .menu-toggle {
+        display: block
+      }
+
+      .hero h1 {
+        font-size: 32px
+      }
+    }
+  </style>
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="css/style.css" as="style">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+    as="style">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet">
+  </noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="css/animate.css" as="style" onload="this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="css/animate.css">
+  </noscript>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner container">
+      <div class="brand">
+        <img src="img/logopequeño.png-compressed.webp" alt="Burplastic logo pequeño" class="logo-small" width="48"
+          height="48" loading="eager">
+        <div>
+          <div class="name">Burplastic S.L.</div>
+          <div class="tag">Fabricación y comercialización de productos plásticos</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a class="cta-header" href="#contacto">Solicitar Asesoría</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú móvil" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-hidden="true" aria-label="Menú móvil">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a class="cta-header" href="#contacto">Solicitar Asesoría</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero animate__animated animate__backInUp" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-image-container">
+          <img src="img/logopequeño3D.png" alt="Burplastic Logo 3D" width="200" height="350" fetchpriority="high">
+        </div>
+        <div class="hero-text-container">
+          <div class="hero-card">
+            <h1 id="heroTitle">Soluciones a medida en embalaje industrial</h1>
+            <p>Líderes en la fabricación de plástico de burbujas, foam y soluciones de embalaje a medida para garantizar
+              la máxima protección, aislación y optimización de la
+              logística de sus productos.</p>
+            <div class="hero-buttons">
+              <a href="#productos" class="btn btn-primary">Ver Catálogo</a>
+              <a href="#contacto" class="btn btn-secondary">Solicitar Asesorí­a Técnica</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="productos container" id="productos" aria-labelledby="productosTitle">
+      <h2 id="productosTitle">Catálogo de Productos</h2>
+
+      <h3 class="subtitulo">Burbuja</h3>
+      <div class="grid" aria-live="polite">
+
+        <article class="card" data-product="burbuja-estandar">
+          <div class="media"><img src="img/BurbujaEstandar(Portada).webp" alt="Plástico de burbuja estándar" width="300"
+              height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Estándar</h4>
+          <p>Film alveolar de doble capa (LDPE) para protección básica. 100% reciclable.</p>
+          <button class="btn-card" aria-label="Ver detalles de Plástico de Burbuja Estándar">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-reciclada">
+          <div class="media"><img src="img/BurbujaReciclada(Portada).webp" alt="Plástico de Burbuja reciclada"
+              width="300" height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Reciclada</h4>
+          <p>Fabricada con LDPE reciclado, ofrece protección robusta y sostenible. Ideal para muebles.</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja Reciclada">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-tricapa">
+          <div class="media"><img src="img/BurbujaTricapa(Portada).webp" alt="Plástico de Burbuja tricapa" width="300"
+              height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Tricapa</h4>
+          <p>Protección superior con tres láminas de LDPE. Alta resistencia a la perforación.</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja Tricapa">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-foam">
+          <div class="media"><img src="img/BurbujaFoam(Portada).webp" alt="Plástico de Burbuja con foam" width="300"
+              height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Tricapa con Foam</h4>
+          <p>Solución tricapa laminada con Foam para acabados delicados (lacados, etc.).</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja + Foam">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-antiestatica">
+          <div class="media"><img src="img/BurbujaAntiestatica(Portada).webp" alt="Plástico de Burbuja antiestática"
+              width="300" height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Antiestática</h4>
+          <p>Burbuja bicapa con aditivo antiestático para proteger componentes electrónicos.</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja Antiestática">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-piscinas">
+          <div class="media"><img src="img/BurbujaPiscinas(Portada).webp" alt="Plástico de Burbuja piscinas" width="300"
+              height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja para Piscinas</h4>
+          <p>Mantas térmicas de LDPE de alta eficiencia. Conserva la temperatura y evita evaporación.</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja para Piscinas">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-kraft">
+          <div class="media"><img src="img/BurbujaKraft(Portada).webp" alt="Plástico de Burbuja kraft" width="300"
+              height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Tricapa con Kraft</h4>
+          <p>Acomplejado de LDPE con lámina de papel Kraft. Combina amortiguación y opacidad.</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja Kraft">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="burbuja-polipropileno">
+          <div class="media"><img src="img/BurbujaPolipropileno(Portada).webp" alt="Plástico de Burbuja polipropileno"
+              width="300" height="200" loading="lazy"></div>
+          <h4>Plástico de Burbuja Tricapa con Polipropileno</h4>
+          <p>Estructura tricapa (LDPE/PP) con resistencia mecánica y aislamiento acústico.</p>
+          <button class="btn-card" aria-label="Ver detalles de Burbuja + Polipropileno">Ver detalles</button>
+        </article>
+      </div>
+
+      <h3 class="subtitulo">FOAM (Espuma de Polietileno)</h3>
+      <div class="grid animate__animated animate__fadeInUp">
+        <article class="card" data-product="foam-estandar">
+          <div class="media"><img src="img/Foam(Portada).webp" alt="Foam" width="300" height="200" loading="lazy"></div>
+          <h4>Foam Estándar</h4>
+          <p>Material Alveolite Foam, base para aislamiento térmico y acústico (parquet, tarima). </p>
+          <button class="btn-card" aria-label="Ver detalles de Foam Estándar">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="foam-hdpe">
+          <div class="media"><img src="img/FoamHDPE(Portada).webp" alt="Foam hdpe" width="300" height="200"
+              loading="lazy"></div>
+          <h4>Foam con Lámina de PE Alta Densidad</h4>
+          <p>Laminado con Polietileno de Alta Densidad (HDPE). Aumenta la resistencia al vapor.</p>
+          <button class="btn-card" aria-label="Ver detalles de Foam + HDPE">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="foam-ldpe">
+          <div class="media"><img src="img/FoamLDPE(Portada).webp" alt="Foam ldpe" width="300" height="200"
+              loading="lazy"></div>
+          <h4>Foam con Lámina de PE Baja Densidad</h4>
+          <p>Laminado con Polietileno de Baja Densidad (LDPE) para mejorar aislamiento a la humedad.</p>
+          <button class="btn-card" aria-label="Ver detalles de Foam + LDPE">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="foam-kraft">
+          <div class="media"><img src="img/FoamKraft(Portada).webp" alt="Foam kraft" width="300" height="200"
+              loading="lazy"></div>
+          <h4>Foam con Kraft</h4>
+          <p>Bobina de Foam laminada con papel Kraft. Amortiguación, resistencia y opacidad.</p>
+          <button class="btn-card" aria-label="Ver detalles de FOAM + Kraft">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="foam-metalizado">
+          <div class="media"><img src="img/FoamMetalizado(Portada).webp" alt="Foam metalizado" width="300" height="200"
+              loading="lazy"></div>
+          <h4>Foam Metalizado</h4>
+          <p>Laminada con polipropileno metalizado. Excelente aislante térmico y acústico.</p>
+          <button class="btn-card" aria-label="Ver detalles de Foam Metalizado">Ver detalles</button>
+        </article>
+      </div>
+
+      <h3 class="subtitulo">Formatos y Bolsas</h3>
+      <div class="grid">
+        <article class="card" data-product="bolsas">
+          <div class="media"><img src="img/Bolsas(Portada).webp" alt="Bolsas de burbuja" width="300" height="200"
+              loading="lazy"></div>
+          <h4>Bolsas de Burbuja y/o Foam</h4>
+          <p>Formatos y bolsas a medida. Amortiguación inmediata, optimizando peso y volumen.</p>
+          <button class="btn-card" aria-label="Ver detalles de Bolsas de Burbuja y/o Foam">Ver detalles</button>
+        </article>
+
+        <article class="card" data-product="formatos">
+          <div class="media"><img src="img/Formatos(Portada).webp" alt="Formatos burbuja foam" width="300" height="200"
+              loading="lazy"></div>
+          <h4>Formatos de burbuja y/o Foam</h4>
+          <p>Piezas pre-cortadas o a medida. Solución de embalaje ligera, flexible y ecológica.</p>
+          <button class="btn-card" aria-label="Ver detalles de Formatos de burbuja y/o Foam">Ver detalles</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust-section" id="confianza" aria-labelledby="resenasTitle">
+      <div class="container animate__animated animate__fadeIn">
+        <h2 id="resenasTitle">Lo que dicen nuestros clientes</h2>
+        <p class="section-subtitle">Reseñas verificadas de empresas que confían en Burplastic</p>
+
+        <div class="reviews-marquee-container">
+          <div class="reviews-marquee">
+            <!-- First set of reviews -->
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">MR</div>
+                  <div class="author-info">
+                    <strong>Marí­a Rodrí­guez</strong>
+                    <span>Hace 2 semanas</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Llevamos años trabajando con Burplastic y siempre cumplen con los plazos. La
+                calidad del plástico burbuja tricapa es excelente, cero roturas en transporte. Muy recomendables."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">JL</div>
+                  <div class="author-info">
+                    <strong>Javier López Martín</strong>
+                    <span>Hace 1 mes</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Servicio impecable. Necesitábamos foam antiestático para componentes electrónicos
+                y nos asesoraron perfectamente. El material es de primera calidad y el precio muy competitivo."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">CF</div>
+                  <div class="author-info">
+                    <strong>Carmen Fernández</strong>
+                    <span>Hace 3 semanas</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Empresa seria y profesional. Pedimos bolsas de burbuja personalizadas para nuestra
+                tienda online y el resultado superó nuestras expectativas. Entrega rápida y bien empaquetado."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">AS</div>
+                  <div class="author-info">
+                    <strong>Antonio Sánchez</strong>
+                    <span>Hace 1 semana</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"La mejor opción en Córdoba para embalaje industrial. Trato cercano, asesoramiento
+                técnico de 10 y productos que funcionan. El foam metalizado para construcción es justo lo que
+                necesitábamos."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">LG</div>
+                  <div class="author-info">
+                    <strong>Laura Garcí­a</strong>
+                    <span>Hace 4 días</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Excelente relación calidad-precio. Compramos regularmente burbuja kraft para
+                nuestros enví­os premium y los clientes lo adoran. Burplastic es 100% fiable."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">PM</div>
+                  <div class="author-info">
+                    <strong>Pedro Moreno</strong>
+                    <span>Hace 2 meses</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Proveedores de confianza desde hace más de 5 años. Nunca hemos tenido un problema.
+                La atención personalizada y la flexibilidad en pedidos especiales es lo que nos mantiene con ellos."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <!-- Duplicate set for seamless loop -->
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">MR</div>
+                  <div class="author-info">
+                    <strong>Marí­a Rodrí­guez</strong>
+                    <span>Hace 2 semanas</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Llevamos años trabajando con Burplastic y siempre cumplen con los plazos. La
+                calidad del plástico burbuja tricapa es excelente, cero roturas en transporte. Muy recomendables."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">JL</div>
+                  <div class="author-info">
+                    <strong>Javier López Martí­n</strong>
+                    <span>Hace 1 mes</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Servicio impecable. Necesitábamos foam antiestático para componentes electrÃ³nicos
+                y nos asesoraron perfectamente. El material es de primera calidad y el precio muy competitivo."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="author-avatar">CF</div>
+                  <div class="author-info">
+                    <strong>Carmen Fernández</strong>
+                    <span>Hace 3 semanas</span>
+                  </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">"Empresa seria y profesional. Pedimos bolsas de burbuja personalizadas para nuestra
+                tienda online y el resultado superá nuestras expectativas. Entrega rápida y bien empaquetado."</p>
+              <div class="review-source">Google Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bubble-game-section" id="juego" aria-labelledby="juegoTitle">
+      <div class="container">
+        <h2 id="juegoTitle">¡A reventar burbujas!</h2>
+        <p class="section-subtitle">Relájate y diviértete con nuestro mini-juego interactivo: explota las burbujas. ¡Haz
+          clic rápidamente para encadenar combos y obtener un mayor número de burbujas explotadas!</p>
+
+        <div class="game-container">
+          <div class="game-instructions">
+            <p><strong>Consejo:</strong> Haz clic en las burbujas para explotarlas; los combos rápidos otorgan un mayor
+              número de burbujas.</p>
+          </div>
+          <div class="game-stats">
+            <div class="stat-item">
+              <span class="stat-label">Burbujas Explotadas:</span>
+              <span class="stat-value" id="bubbleScore">0</span>
+            </div>
+            <div class="  ">
+              <span class="stat-label">Combo:</span>
+              <span class="stat-value" id="comboScore">0x</span>
+            </div>
+            <button class="btn btn-secondary" id="resetGame">Reiniciar</button>
+          </div>
+
+          <!-- Leaderboard removed as requested -->
+
+          <canvas id="bubbleCanvas" width="900" height="480"
+            aria-label="Canvas de juego - Plástico de burbujas"></canvas>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="about container" id="nosotros" aria-labelledby="nosotrosTitle">
+      <div class="about-grid animate__animated animate__fadeInLeft">
+        <div class="about-logo-box">
+          <img src="img/fabrica-limpia.webp" alt="Burplastic logo grande" class="logo-big" width="400" height="300"
+            loading="lazy">
+        </div>
+        <div class="about-history-box">
+          <h2 id="nosotrosTitle">Más de dos décadas de innovación</h2>
+          <p>
+            Burplastic S.L. es una empresa española con sede en Lucena (Córdoba), fundada en 2001 y dedicada a la
+            fabricación y comercialización de productos plásticos para embalaje y protección (láminas, burbujas y
+            espumas de polietileno).
+          </p>
+          <p>
+            Con más de 20 años de experiencia, nos hemos consolidado como un referente en el sector gracias al
+            compromiso con la <strong>calidad, la innovación y la atención personalizada</strong>.
+          </p>
+          <p>
+            Nuestra misión es proporcionar soluciones de embalaje plástico de alta calidad que garanticen la protección,
+            durabilidad y eficiencia en los procesos logí­sticos e industriales de nuestros clientes, ofreciendo un
+            servicio ágil, fiable y sostenible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto container" id="contacto" aria-labelledby="contactoTitle">
+      <h2 id="contactoTitle">Solicitar Asesorí­a Técnica</h2>
+      <p>Por favor, utilice este formulario de contacto para ponerse en contacto con nosotros. Estamos aquí para
+        responder a sus preguntas, atender sus comentarios o recibir sus sugerencias. ¡Esperamos tener noticias suyas
+        pronto!</p>
+
+      <form class="contact-form animate__animated animate__fadeInUp" id="leadForm" name="leadForm" method="POST"
+        data-netlify="true" novalidate>
+
+        <input type="hidden" name="form-name" value="leadForm">
+
+        <div class="form-row">
+          <input type="text" id="f_nombre" name="nombre" placeholder="Nombre completo *" required>
+          <input type="text" id="f_empresa" name="empresa" placeholder="Empresa * (o NIF/CIF)" required>
+        </div>
+
+        <div class="form-row">
+          <input type="email" id="f_email" name="email" placeholder="Correo electrónico *" required>
+          <input type="tel" id="f_telefono" name="telefono" placeholder="Teléfono *" required>
+        </div>
+
+        <div class="form-row">
+          <label for="f_producto" class="sr-only">Producto de interés</label>
+          <select id="f_producto" name="producto" required>
+            <option value="">Producto de interés *</option>
+            <option>Plástico de Burbuja (General)</option>
+            <option>Espuma / FOAM (General)</option>
+            <option>Bolsas y Formatos</option>
+            <option>Burbuja Antiestática</option>
+            <option>Burbuja para Piscinas</option>
+            <option>Laminados (Kraft, HDPE, etc.)</option>
+            <option>Otro / No estoy seguro</option>
+          </select>
+        </div>
+
+        <textarea id="f_mensaje" name="mensaje" placeholder="Describa brevemente su necesidad o aplicación... *"
+          rows="5" required></textarea>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="sendMailBtn" type="submit">Enviar Solicitud de Asesoría</button>
+        </div>
+
+        <div id="formStatus" class="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <!-- Sección superior centrada -->
+    <div class="footer-hero animate__animated animate__fadeInUp">
+      <div class="container footer-hero-content">
+        <img src="img/logogrande.png" srcset="img/logogrande.png 1x, img/logogrande.png 2x" alt="Burplastic S.L."
+          class="footer-hero-logo" width="660" height="495" loading="lazy">
+        <p class="footer-hero-text">
+          En Burplastic ofrecemos soluciones integrales de embalaje industrial combinando plástico de burbujas de alta
+          calidad, espuma foam especializada y laminados técnicos personalizados. Nuestro equipo experto trabaja de
+          forma coordinada para ofrecerte el mejor producto adaptado a tus necesidades de protección, aislamiento y
+          logística.
+        </p>
+        <a href="#contacto" class="btn btn-primary footer-cta">Solicitar Asesorí­a Técnica</a>
+      </div>
+    </div>
+
+    <!-- Separador -->
+    <div class="footer-divider"></div>
+
+    <!-- Sección de 3 columnas -->
+    <div class="container footer-grid">
+      <!-- Columna 1: Enlaces rápidos -->
+      <div class="footer-col links">
+        <h3>Enlaces Rápidos</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#nosotros">Sobre Nosotros</a></li>
+          <li><a href="#calidad">Calidad y Sostenibilidad</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 2: Contacto con iconos -->
+      <div class="footer-col contact">
+        <h3>Contacto</h3>
+        <div class="contact-item">
+          <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            width="20" height="20">
+            <path
+              d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.27 11.36 11.36 0 003.48.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.56 3.48 1 1 0 01-.27 1.11z" />
+          </svg>
+          <div>
+            <a href="tel:+34630962837">+34 630 96 28 37</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            width="20" height="20">
+            <path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+          </svg>
+          <div>
+            <a href="mailto:info@burplastic.com">info@burplastic.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <svg class="contact-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            width="20" height="20">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+          </svg>
+          <div>
+            <span>Pol. Ind. los Santos,<br>C. Antonio Carrillo Cuadra, 4<br>14900 Lucena, Córdoba</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna 3: Mapa de Google -->
+      <div class="footer-col map">
+        <h3>Ubicación</h3>
+        <div class="map-container">
+          <iframe title="Mapa de ubicación de Burplastic S.L."
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4876.693844789498!2d-4.519055125396882!3d37.422615032369826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d70fe7001adef%3A0x1207be2fc55fcdac!2sBurplastic%20S.L.!5e1!3m2!1ses!2ses!4v1763585597554!5m2!1ses!2ses"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom con diseñador resaltado -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content animate__animated animate__fadeIn">
+        <p>© <span id="year"></span> Burplastic S.L. Todos los derechos reservados</p>
+        <p class="footer-designer">Diseñado por <strong>Automata Enterprises</strong></p>
+        <div class="footer-bottom-links">
+          <a href="aviso-legal.html">Aviso Legal</a>
+          <span class="separator">|</span>
+          <a href="politica-privacidad.html">Polí­tica de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34630962837?text=Hola%20Burplastic,%20me%20gustarÃ­a%20consultar%20sobre%20vuestros%20productos%20de%20embalaje%20industrial."
+    class="whatsapp-button" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener noreferrer">
+    <img src="img/icon-whatsapp.webp" alt="WhatsApp" class="whatsapp-icon" width="36" height="36" loading="lazy">
+  </a>
+
+
+  <div class="modal-overlay" id="productModal" aria-hidden="true">
+    <div class="modal-content animate__animated animate__zoomIn" role="dialog" aria-labelledby="modalTitle"
+      aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar ventana">&times;</button>
+
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <img src="img/burbuja1.png-compressed.webp" alt="Producto principal" id="modalMainImage"
+            class="modal-main-image" width="600" height="400" loading="lazy">
+          <div class="modal-thumbnails" id="modalThumbnails">
+          </div>
+        </div>
+        <div class="modal-details">
+          <h3 id="modalTitle">Nombre del Producto</h3>
+          <p id="modalDescription">Descripción detallada del producto...</p>
+
+          <h4>Aplicaciones comunes:</h4>
+          <ul id="modalApplications">
+          </ul>
+
+          <a href="#" id="modalPdfLink" class="btn btn-primary" download target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+              <path d="M5 20h14v-2H5v2zm14-9h-4V3H9v8H5l7 7 7-7z" />
+            </svg>
+            Descargar Ficha Técnica (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/bubble-game.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+
+</html>
